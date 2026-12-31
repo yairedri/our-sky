@@ -20,15 +20,15 @@ else {
   try { tok = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
   const fresh = () => tok && tok.uid === auth.currentUser?.uid && tok.until > Date.now();
   let popup = null;
-  const google = () => popup ||= (async () => {
+  const google = calendar => popup ||= (async () => {
     const p = new GoogleAuthProvider();
-    p.addScope('https://www.googleapis.com/auth/calendar.events');
+    if (calendar) p.addScope('https://www.googleapis.com/auth/calendar.events');
     if (auth.currentUser?.email) p.setCustomParameters({ login_hint: auth.currentUser.email });
-    const r = await signInWithPopup(auth, p), t = GoogleAuthProvider.credentialFromResult(r)?.accessToken;
+    const r = await signInWithPopup(auth, p), t = calendar && GoogleAuthProvider.credentialFromResult(r)?.accessToken;
     tok = t ? { t, uid: r.user.uid, until: Date.now() + 55 * 60e3 } : null;
     try { sessionStorage.setItem(KEY, JSON.stringify(tok)); } catch {}
   })().finally(() => popup = null);
-  window.claude.connectCalendar = async force => { if (force || !fresh()) await google(); };
+  window.claude.connectCalendar = async force => { if (!window.CALENDAR_ON) throw new Error('calendar off'); if (force || !fresh()) await google(true); };
 
   async function api(method, path, body, q = {}) {
     if (!fresh()) throw { code: 'needs_reauth', message: '' };
@@ -92,7 +92,7 @@ else {
   /* ---- entrance ---- */
   const btn = document.getElementById('login'), who = document.getElementById('whoami');
   btn.hidden = false; say.textContent = '';
-  btn.onclick = () => google().catch(e => { say.textContent = e.code === 'auth/popup-blocked' ? 'הדפדפן חסם את חלון הכניסה. אשרו חלונות קופצים ונסו שוב.' : 'הכניסה לא הושלמה. נסו שוב.'; });
+  btn.onclick = () => google(false).catch(e => { say.textContent = e.code === 'auth/popup-blocked' ? 'הדפדפן חסם את חלון הכניסה. אשרו חלונות קופצים ונסו שוב.' : 'הכניסה לא הושלמה. נסו שוב.'; });
   document.getElementById('logout').onclick = async () => { try { sessionStorage.removeItem(KEY); } catch {} await signOut(auth); location.reload(); };
   let entered = false;
   onAuthStateChanged(auth, async u => {
