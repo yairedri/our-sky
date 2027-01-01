@@ -54,8 +54,7 @@ h1{font-size:clamp(104px,19vw,250px);margin-top:14px;line-height:.78}h1 span{dis
 .goal{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 60px;align-items:center;margin-top:34px}.goal:nth-child(even)>svg{order:2}
 .goal>svg{width:100%;overflow:visible}.goal h3{font-size:clamp(50px,6.4vw,88px);overflow-wrap:anywhere}.goal .say2{font:26px/1.45 var(--hand);color:var(--soft);margin-block:12px;overflow-wrap:anywhere}
 .goal b{color:var(--c)}.links{display:flex;gap:0 20px;flex-wrap:wrap}
-#gbox{margin-top:36px}#gbox summary{list-style:none;display:inline-flex;align-items:center;gap:14px;font:700 40px/1 var(--disp);color:var(--moon);min-height:56px}#gbox summary::-webkit-details-marker{display:none}#gbox summary svg{width:44px;height:44px;transition:transform .5s}#gbox[open] summary svg,#gbox summary:hover svg{transform:rotate(72deg)}
-#goal{max-width:900px;padding-top:12px}.pill{background:var(--c,var(--moon));color:#0c1738;font:700 32px/1 var(--disp);padding:10px 30px 8px;border-radius:40px 8px 40px 8px;transition:border-radius .3s}.pill:hover{border-radius:8px 40px 8px 40px}
+.gadd{margin-top:20px;min-height:56px}#goal{max-width:900px;margin-top:22px}.pill{background:var(--c,var(--moon));color:#0c1738;font:700 32px/1 var(--disp);padding:10px 30px 8px;border-radius:40px 8px 40px 8px;transition:border-radius .3s}.pill:hover{border-radius:8px 40px 8px 40px}
 .acts{display:flex;gap:10px 26px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .gs{margin-top:54px}.gs>h3{font-size:clamp(64px,8vw,104px);color:var(--c)}.gs>h3+p{font-size:20px}
 /* week */
@@ -116,8 +115,10 @@ footer{background:var(--ground);padding-block:30px 70px;position:relative}footer
 <div style="text-align:center"><button class="launch" id="save"><svg aria-hidden="true"><use href="#st"/></svg><span id="savet">לשלוח לשמיים</span></button><button type="button" id="cancel" class="link" hidden>ביטול עריכה</button><p id="err" class="bad" role="alert"></p></div>
 </form><p id="calmsg" class="bad" role="status"></p><button type="button" id="calgo" class="pill both" style="margin-top:12px" hidden>לחבר את היומן שלי</button></div></section>
 <section id="goals"><div class="in"><h2>המטרות לשנה</h2><p class="lead">כל מטרה היא קבוצת כוכבים. כל משימה שמסיימים בשבילה מדליקה בה עוד כוכב.</p>
-<div id="lgoals"></div>
-<details id="gbox"><summary><svg class="both st" aria-hidden="true"><use href="#st"/></svg><span id="gsum">להוסיף מטרה חדשה</span></summary><form id="goal" class="both"><div class="say">השנה, המטרה של <select id="gwho" aria-label="של מי המטרה"><option value="both">שנינו</option><option value="yair">יאיר</option><option value="shilat">שילת</option></select> היא<input id="gtitle" maxlength="120" required placeholder="מה נרצה להשיג?" aria-label="המטרה"></div><textarea id="gdesc" class="hand" rows="3" maxlength="600" placeholder="נדע שהצלחנו כש…" aria-label="איך נדע שהצלחנו"></textarea><div class="acts"><button class="pill">להוסיף לשמיים</button><button type="button" id="gcancel" class="link" hidden>ביטול</button></div></form></details></div></section>
+<div class="gs yair" id="gs-yair"><h3>יאיר</h3><button class="pill gadd" data-a="gnew" data-i="yair" data-k="gnyair">להוסיף מטרה ליאיר</button><div class="slot"></div><div id="lg-yair"></div></div>
+<div class="gs shilat" id="gs-shilat"><h3>שילת</h3><button class="pill gadd" data-a="gnew" data-i="shilat" data-k="gnshilat">להוסיף מטרה לשילת</button><div class="slot"></div><div id="lg-shilat"></div></div>
+<div class="gs both" id="gs-both"><h3>ביחד</h3><button class="pill gadd" data-a="gnew" data-i="both" data-k="gnboth">להוסיף מטרה של שנינו</button><div class="slot"></div><div id="lg-both"></div></div>
+<form id="goal" hidden autocomplete="off"><div class="say"><span id="gsum">מטרה חדשה של</span> <select id="gwho" aria-label="של מי המטרה"><option value="yair">יאיר</option><option value="shilat">שילת</option><option value="both">שנינו</option></select><input id="gtitle" maxlength="120" required placeholder="כתבו כאן את המטרה" aria-label="המטרה"></div><textarea id="gdesc" class="hand" rows="2" maxlength="600" placeholder="איך נדע שהצלחנו? אפשר להשאיר ריק" aria-label="איך נדע שהצלחנו"></textarea><div class="acts"><button class="pill">לשמור את המטרה</button><button type="button" id="gcancel" class="link">ביטול</button></div></form></div></section>
 <section id="week"><div class="in"><h2 id="wlab">השבוע</h2><div class="acts" style="margin-top:8px"><span id="wdates" class="lead" style="margin:0"></span><button id="prev" class="link">לשבוע הקודם</button><button id="next" class="link">לשבוע הבא</button><button id="now" class="link" hidden>חזרה לשבוע הזה</button></div>
 <div class="names"><button class="yair" data-a="pick" data-i="yair" data-k="py">יאיר<small id="ny"></small></button><button class="shilat" data-a="pick" data-i="shilat" data-k="ps">שילת<small id="ns"></small></button></div><div id="lweek"></div></div></section>
 <section id="done"><div class="in"><h2>מה עשינו</h2><div class="acts" style="margin-top:8px"><span id="plab" class="lead" style="margin:0" role="status"></span><button id="pprev" class="link">ל-28 הימים הקודמים</button><button id="pnext" class="link">ל-28 הימים הבאים</button></div><div id="best"></div><div id="halves"></div></div></section>
@@ -211,7 +212,7 @@ function hours(){const on=!!$('time').value;$('tsel').value=on?'at':'any';$('tbo
 $('dsel').onchange=()=>{const x=$('dsel').value==='x';$('date').hidden=!x;if(x)$('date').focus();else $('date').value=$('dsel').value};
 $('tsel').onchange=()=>{$('time').value=$('tsel').value==='at'?'09:00':'';hours();if(!$('tbox').hidden)$('time').focus()};
 let pick='yair';const tint=()=>{$('whon').textContent=NAME[$('who').value];$('task').className=$('who').value;$('goal').className=$('gwho').value};$('gwho').onchange=tint;
-function choose(p,keep){pick=p;document.body.className=p;document.querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===p));$('who').value=p;if(!gedit&&!$('gtitle').value)$('gwho').value=p;tint();if(keep)try{localStorage.setItem('pick',p)}catch{}render()}
+function choose(p,keep){pick=p;document.body.className=p;document.querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===p));$('who').value=p;tint();if(keep)try{localStorage.setItem('pick',p)}catch{}render()}
 function render(){
  const T=totals(),t0=today(),cur=wk(t0);uid=0;sky(T);
  put('counts',P.map(p=>`<span class="${p}"><svg class="st" width="24" height="24" aria-hidden="true"><use href="#st"/></svg> <b>${T[p]}</b> ${T[p]===1?'כוכב':'כוכבים'} של ${NAME[p]}</span>`).join(''));
@@ -222,7 +223,7 @@ function render(){
  doneBoard();
  const m=live().filter(t=>missed(t)&&t.who===pick).sort((a,b)=>b.date.localeCompare(a.date));$('nm').textContent=!ready?'טוען…':m.length?(m.length===1?'כוכב אחד של '+NAME[pick]+' נפל':m.length+' כוכבים של '+NAME[pick]+' נפלו')+' בדרך. אפשר להרים אותם להיום, או לסמן שבכל זאת עשינו.':'אף כוכב של '+NAME[pick]+' לא נפל. משימה שהיום שלה עבר בלי ביצוע תופיע כאן.';put('lmiss',m.slice(0,100).map(fallen).join(''));
  const gcard=g=>{const n=T.g[g.id]||0,i=esc(g.id);return`<div class="goal ${esc(g.who)} ${g.done?'on':''}">${constel(g.id,n)}<div><h3>${esc(g.title)}</h3>${g.desc?`<p class="say2">${esc(g.desc)}</p>`:''}<p><b>${NAME[g.who]}.</b> ${g.done?'המטרה הושגה. ':''}${n===1?'משימה אחת הדליקה כאן כוכב':n?n+' משימות הדליקו כאן כוכבים':'עוד לא נדלק כאן כוכב'}</p><div class="links"><button class="link" data-a="gdone" data-i="${i}" data-k="gd${i}" aria-pressed="${!!g.done}">${g.done?'עוד לא הושגה':'השגנו את זה'}</button><button class="link" data-a="gedit" data-i="${i}" data-k="ge${i}">עריכה</button><button class="link" data-a="gdel" data-i="${i}" data-k="gx${i}">מחיקה</button></div></div></div>`};
- put('lgoals',[...P,'both'].map(w=>{const L=goals.filter(g=>g.who===w);if(w==='both'&&!L.length)return'';return`<div class="gs ${w}" id="gs-${w}"><h3>${w==='both'?'ביחד':NAME[w]}</h3>${L.map(gcard).join('')||`<p>${ready?'עוד אין מטרה שנתית.':'טוען…'}</p>`}</div>`}).join(''));
+ for(const w of[...P,'both'])put('lg-'+w,goals.filter(g=>g.who===w).map(gcard).join('')||`<p style="margin-top:16px">${ready?'עוד אין מטרה שנתית.':'טוען…'}</p>`);
  const sel=$('gid').value,opts='<option value="">משהו טוב</option>'+goals.filter(g=>g.id===sel||!g.done&&(g.who===$('who').value||g.who==='both')).map(g=>`<option value="${esc(g.id)}">${esc(g.title)}</option>`).join('');if($('gid')._h!==opts){$('gid').innerHTML=opts;$('gid')._h=opts;$('gid').value=sel;if($('gid').selectedIndex<0)$('gid').value=''}
  const id=[...new Set(live().slice().reverse().map(t=>t.title))].slice(0,30).map(x=>`<option value="${esc(x)}">`).join('');if($('ideas')._h!==id){$('ideas').innerHTML=id;$('ideas')._h=id}
  const pw=add(cur,-7),s=weekStat(pw),has=s&&P.some(p=>s[p]?.total);
@@ -304,9 +305,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  if(a==='edit'&&t){editing=i;for(const k of['title','who','size','date','time','dur','note'])$(k).value=t[k]??'';$('gid').value=t.gid||'';if($('gid').selectedIndex<0)$('gid').value='';$('replab').hidden=true;$('cancel').hidden=false;$('ftitle').textContent='משנים את הכוכב של';$('savet').textContent='לשמור שינוי';days();hours();tint();cnt();$('task').scrollIntoView({block:'center'});$('title').focus()}
  if(a==='gdone'&&g)await write(()=>G().update({done:!g.done}));
  if(a==='gdel'&&g){const{id,...o}=g;if(await write(()=>G().delete()))toast('המטרה נמחקה.',()=>write(()=>G().set(o)))}
- if(a==='gedit'&&g){gedit=i;$('gbox').open=true;$('gsum').textContent='משנים את המטרה';$('gtitle').value=g.title;$('gdesc').value=g.desc||'';$('gwho').value=g.who;tint();$('gcancel').hidden=false;$('gtitle').focus()}
+ if(a==='gedit'&&g){gedit=i;openGoal(g.who);$('gsum').textContent='משנים את המטרה של';$('gtitle').value=g.title;$('gdesc').value=g.desc||'';$('gwho').value=g.who;tint();$('gtitle').focus()}
+ if(a==='gnew'){if(gedit)greset();openGoal(i);$('gwho').value=i;tint();$('gtitle').focus({preventScroll:true});$('goal').scrollIntoView({block:'center'})}
  kick()});
-function greset(){gedit=null;$('gbox').open=false;$('goal').reset();$('gwho').value=pick;$('gsum').textContent='להוסיף מטרה חדשה';tint();$('gcancel').hidden=true}
+function openGoal(w){document.querySelector('#gs-'+w+' .slot').append($('goal'));$('goal').hidden=false;document.querySelectorAll('.gadd').forEach(x=>x.hidden=x.dataset.i===w)}
+function greset(){gedit=null;$('goal').reset();$('goal').hidden=true;$('gsum').textContent='מטרה חדשה של';document.querySelectorAll('.gadd').forEach(x=>x.hidden=false)}
 $('gcancel').onclick=greset;
 $('goal').onsubmit=async e=>{e.preventDefault();const title=$('gtitle').value.trim();if(!title)return;const o={title,desc:$('gdesc').value.trim(),who:$('gwho').value};
  if(await write(()=>gedit?db.doc('goals/'+gedit).update(o):db.collection('goals').add({...o,done:false,at:Date.now()}))){greset();toast('המטרה נשמרה.')}};
@@ -339,7 +342,7 @@ async function start(){
  use('room').then(r=>{room=r;if(!r)return;r.onPeers(c=>{const on=c.peers.some(p=>p.kind==='viewer'&&!p.isMe);if(on!==peersOn){peersOn=on;partner()}},()=>{peersOn=false;partner()});r.presence({who_is:me}).catch(()=>{})});
 }
 const F=['title','who','gid','size','date','time','dur','note','rep','gtitle','gdesc','gwho'];
-function boot(d){$('date').value=today();cnt();days();hours();choose('yair');if(d?.f){for(const k of F)if(k!=='gid'&&d.f[k]!=null)$(k).value=d.f[k];cnt();days();hours();if(P.includes(d.f.who))choose(d.f.who);tint();if(d.f.gtitle)$('gbox').open=true}
+function boot(d){$('date').value=today();cnt();days();hours();choose('yair');if(d?.f){for(const k of F)if(k!=='gid'&&d.f[k]!=null)$(k).value=d.f[k];cnt();days();hours();if(P.includes(d.f.who))choose(d.f.who);tint();if(d.f.gtitle)openGoal($('gwho').value)}
  start()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>editing||gedit?{}:{f:Object.fromEntries(F.map(k=>[k,$(k).value]))});
 hot?.ready?hot.ready(boot):boot(hot?.data);
